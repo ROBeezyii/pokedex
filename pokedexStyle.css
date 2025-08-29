@@ -1,30 +1,72 @@
-body {
-    display: flex;
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
-    margin: 0;
-    padding: 0;
-    justify-content: center;
-    align-items: center;
+/* Page center */
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#f2f2f2;
 }
 
+/* App card */
+.pokedex{
+  width:min(92vw, 460px);
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  padding:24px 20px;
+  display:grid;
+  gap:18px;              /* controls vertical spacing between children */
+  justify-items:center;  /* center children horizontally */
+}
 
+/* Name */
+#pokeName{
+  margin:0;
+  text-align:center;
+  text-transform:capitalize;
+  color:#2a75bb;
+  font-weight:800;
+  /* responsive size: 28px–56px based on width */
+  font-size:clamp(28px, 6vw, 56px);
+  line-height:1.05;
+  /* use outline while debugging instead of border (no reflow) */
+  outline:1px solid #ccc;   /* remove when done */
+}
+
+/* Screen that holds the sprite (keeps aspect ratio) */
+.screen{
+  width:100%;
+  aspect-ratio: 1 / 1;      /* square “screen”; change to 4/3 if you prefer */
+  background:#eef3fb;
+  border:1px solid #999;    /* your debug border */
+  border-radius:12px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Center sprite inside screen without distortion */
+#pokeImg{
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%, -50%);
+  max-width:70%;  /* scale */
+  height:auto;    /* keep aspect ratio */
+  display:block;
+}
+
+/* Optional overlay frame on top of screen area */
+.frame{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  pointer-events:none;
+}
+
+/* Button */
 #fetchButton{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    background-color: #ffcb05;
-    border: none;
-    color: #2a75bb;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
-    box-shadow: 0 4px #999;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 20px; border:2px solid #222; border-radius:12px;
+  background:#ffcb05; color:#2a75bb; font-weight:800; box-shadow:0 4px #999;
 }
+#fetchButton:active{ transform:translateY(2px); box-shadow:0 2px #777; }
+
