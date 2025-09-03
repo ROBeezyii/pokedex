@@ -1,14 +1,22 @@
-const nameEl = document.getElementById('pokeName'); // single-view (optional)
-const imgEl  = document.getElementById('pokeImg');   // single-view (optional)
-const teamEl = document.getElementById('team');
+// === DOM refs ===
+const nameEl   = document.getElementById('pokeName');
+const imgEl    = document.getElementById('pokeImg');
+const teamEl   = document.getElementById('team');
 const fetchBtn = document.getElementById('fetchButton');
+const placeholderEl = document.getElementById('placeholder'); // optional
+
+// === Track drawn Pokémon ===
+const drawnIds = new Set();
+
+// === Helpers ===
+const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 function renderCard(data) {
   const rawName = data.name;
   const artwork =
     data.sprites?.other?.['official-artwork']?.front_default ||
     data.sprites?.front_default;
-  const name = rawName[0].toUpperCase() + rawName.slice(1);
+  const name = cap(rawName);
 
   const typesHTML = (data.types || [])
     .map(t => `<span class="type ${t.type.name}">${t.type.name}</span>`)
@@ -30,46 +38,77 @@ function renderCard(data) {
   return card;
 }
 
+// === Fetch logic ===
 function fetchPokemonData() {
   if (teamEl.children.length >= 3) {
-    // Optional: stop after 3 and disable the button
     fetchBtn.disabled = true;
     return;
   }
 
-  const id = Math.floor(Math.random() * 151) + 1; // Gen 1
-  console.log("Fetching Pokemon Data...");
-  console.log(`https://pokeapi.co/api/v2/pokemon/${id}`);
+  // pick a unique ID (Gen 1)
+  let id;
+  do {
+    id = Math.floor(Math.random() * 151) + 1;
+  } while (drawnIds.has(id));
+
+  // optional: show placeholder while loading
+  if (placeholderEl) {
+    placeholderEl.style.display = 'block';
+  }
+  if (imgEl) imgEl.hidden = true;
+  if (nameEl) nameEl.textContent = "";
 
   fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
-    .then(res => res.json())
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
     .then(data => {
-      // Append to team row
+      // mark this id as used only after success
+      drawnIds.add(id);
+
+      // Add to team row
       teamEl.appendChild(renderCard(data));
 
-      // (Optional) keep your original single-view updated too
+      // Update main screen
       const rawName = data.name;
       const artwork =
         data.sprites?.other?.['official-artwork']?.front_default ||
         data.sprites?.front_default;
 
-      nameEl.textContent = rawName[0].toUpperCase() + rawName.slice(1);
-      if (artwork) {
+      if (nameEl) nameEl.textContent = cap(rawName);
+      if (artwork && imgEl) {
         imgEl.src = artwork;
-        imgEl.alt = `${nameEl.textContent} image`;
+        imgEl.alt = `${cap(rawName)} image`;
         imgEl.hidden = false;
+        if (placeholderEl) placeholderEl.style.display = 'none';
       } else {
-        imgEl.hidden = true;
+        if (imgEl) imgEl.hidden = true;
+        if (placeholderEl) placeholderEl.style.display = 'block';
       }
 
-      console.log(`Fetched data for Pokemon ID: ${id}`);
-      console.log(data);
-      console.log(`Name: ${data.name}`);
-
-      // Optional: auto-disable after exactly 3 cards
+      // Disable button if team is full
       if (teamEl.children.length >= 3) fetchBtn.disabled = true;
     })
-    .catch(err => console.error(err));
+    .catch(err => {
+      console.error(err);
+      // keep/restore placeholder on error
+      if (imgEl) imgEl.hidden = true;
+      if (placeholderEl) placeholderEl.style.display = 'block';
+      if (nameEl) nameEl.textContent = "";
+    });
 }
 
+// === Events ===
 fetchBtn.addEventListener("click", fetchPokemonData);
+
+// === Optional: reset team helper ===
+// Call resetTeam() (e.g., from a "Reset" button) to start over.
+function resetTeam() {
+  teamEl.innerHTML = "";
+  drawnIds.clear();
+  fetchBtn.disabled = false;
+  if (imgEl) imgEl.hidden = true;
+  if (placeholderEl) placeholderEl.style.display = 'block';
+  if (nameEl) nameEl.textContent = "—";
+}

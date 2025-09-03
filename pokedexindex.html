@@ -1,31 +1,28 @@
-<!-- Testing GitHub Desktop change tracking -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="pokedexStyle.css">
-    <title>Pokedex</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="pokedexStyle.css" />
+  <title>Pokedex</title>
 </head>
 <body>
   <div class="pokedex-container">
-    <button id="fetchButton">Gotta catch em all</button>
+    <button id="fetchButton">Gotta catch ’em all</button>
 
+    <!-- Team row (cards get appended here) -->
     <div id="team" class="team" aria-live="polite"></div>
 
-      
-      <div class="screen">
-        <h2 id="pokeName">—</h2>
+    <!-- Main display -->
+    <div class="screen">
+      <img id="placeholder" src="assets/pokeball.png" alt="Poké Ball" />
       <img id="pokeImg" alt="pokemon" hidden />
-      <div id="team" class="team" aria-live="polite"></div>
+    </div>
 
-      </div>
+    <!-- Name below the screen; aria-live to announce updates -->
+    <h2 id="pokeName" aria-live="polite">—</h2>
   </div>
 
   <script src="pokedexScript.js"></script>
-</body>
-
-
 </body>
 </html>
