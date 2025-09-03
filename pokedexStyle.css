@@ -1,22 +1,35 @@
-/* Page center */
+/* ========== Base / Layout ========== */
+:root{
+  --bg:#f2f2f2;
+  --card-bg:#141b2d;
+  --card-fg:#e9eef7;
+  --primary:#2a75bb;
+  --accent:#ffcb05;
+  --shadow:0 10px 30px rgba(0,0,0,.1);
+  --chip-bg:rgba(255,255,255,.2);
+}
+
+*{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
   display:grid;
   place-items:center;
-  background:#f2f2f2;
+  background:var(--bg);
+  font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;
 }
 
-/* App card */
-.pokedex{
+/* ========== App Card ========== */
+.pokedex-container{
   width:min(92vw, 460px);
   background:#fff;
   border-radius:16px;
-  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  box-shadow:var(--shadow);
   padding:24px 20px;
   display:grid;
-  gap:18px;              /* controls vertical spacing between children */
-  justify-items:center;  /* center children horizontally */
+  gap:25px;
+  justify-items:center;
 }
 
 /* Name */
@@ -24,37 +37,33 @@ body{
   margin:0;
   text-align:center;
   text-transform:capitalize;
-  color:#2a75bb;
+  color:var(--primary);
   font-weight:800;
-  /* responsive size: 28px–56px based on width */
   font-size:clamp(28px, 6vw, 56px);
   line-height:1.05;
-  /* use outline while debugging instead of border (no reflow) */
-  outline:1px solid #ccc;   /* remove when done */
 }
 
-/* Screen that holds the sprite (keeps aspect ratio) */
+/* Screen (sprite area) */
 .screen{
   width:100%;
-  aspect-ratio: 1 / 1;      /* square “screen”; change to 4/3 if you prefer */
+  aspect-ratio:1 / 1;        /* square “screen”; switch to 4/3 if desired */
   background:#eef3fb;
-  border:1px solid #999;    /* your debug border */
   border-radius:12px;
   position:relative;
   overflow:hidden;
 }
 
-/* Center sprite inside screen without distortion */
+/* Center sprite in screen */
 #pokeImg{
   position:absolute;
-  left:50%; top:50%;
+  inset:50% auto auto 50%;
   transform:translate(-50%, -50%);
-  max-width:70%;  /* scale */
-  height:auto;    /* keep aspect ratio */
+  max-width:70%;
+  height:auto;
   display:block;
 }
 
-/* Optional overlay frame on top of screen area */
+/* Optional overlay frame on top of screen */
 .frame{
   position:absolute; inset:0;
   width:100%; height:100%;
@@ -62,11 +71,95 @@ body{
   pointer-events:none;
 }
 
-/* Button */
-#fetchButton{
-  display:inline-flex; align-items:center; justify-content:center;
-  padding:12px 20px; border:2px solid #222; border-radius:12px;
-  background:#ffcb05; color:#2a75bb; font-weight:800; box-shadow:0 4px #999;
+/* ========== Team Row ========== */
+.team{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:12px;
 }
-#fetchButton:active{ transform:translateY(2px); box-shadow:0 2px #777; }
 
+/* Card (shared for team items) */
+.card{
+  background:var(--card-bg);
+  color:var(--card-fg);
+  border-radius:12px;
+  padding:12px;
+  width:200px;                 /* consistent width so cards align */
+  text-align:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+}
+.card img{
+  width:100%;
+  max-height:160px;
+  object-fit:contain;
+}
+.card .name{
+  margin:8px 0 0;
+  font-weight:700;
+  font-size:1.1rem;
+}
+.card .types{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:6px 0 0;
+}
+.type{
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:.8rem;
+  text-transform:capitalize;
+  background:var(--chip-bg);
+}
+.stats{
+  list-style:none;
+  padding:0;
+  margin:8px 0 0;
+  text-align:left;
+  font-size:.85rem;
+}
+
+/* ========== Button ========== */
+#fetchButton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  border:2px solid #222;
+  border-radius:12px;
+  background:var(--accent);
+  color:var(--primary);
+  font-weight:700;
+  font-size:clamp(16px, 3.5vw, 24px);
+  box-shadow:0 4px #999;
+  cursor:pointer;
+}
+#fetchButton:active{
+  transform:translateY(2px);
+  box-shadow:0 2px #777;
+}
+#fetchButton:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/* ========== Type Colors ========== */
+.type.fire { background:#EE8130; }
+.type.water { background:#6390F0; }
+.type.grass { background:#7AC74C; }
+.type.electric { background:#F7D02C; }
+.type.ice { background:#96D9D6; }
+.type.fighting { background:#C22E28; }
+.type.poison { background:#A33EA1; }
+.type.ground { background:#E2BF65; }
+.type.flying { background:#A98FF3; }
+.type.psychic { background:#F95587; }
+.type.bug { background:#A6B91A; }
+.type.rock { background:#B6A136; }
+.type.ghost { background:#735797; }
+.type.dragon { background:#6F35FC; }
+.type.dark { background:#705746; }
+.type.steel { background:#B7B7CE; }
+.type.fairy { background:#D685AD; }
